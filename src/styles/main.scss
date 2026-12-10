@@ -1,0 +1,186 @@
+:root {
+  --color-brand: #{$green-700};
+  --color-brand-deep: #{$green-900};
+  --color-page: #{$bg-page};
+  --color-border: #{$border};
+  --color-text: #{$text-900};
+  --color-text-muted: #{$text-500};
+  --el-color-primary: #{$green-700};
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: $bg-page;
+  color: $text-900;
+  font-family: $font-sans;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+input {
+  border: none;
+  outline: none;
+  font-family: inherit;
+}
+
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+::selection {
+  background: rgba(58, 138, 109, 0.18);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #d8e1da;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+// ===== 通用按钮 =====
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, $green-700 0%, $green-900 100%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  box-shadow: 0 10px 20px -12px rgba(21, 63, 52, 0.65);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 26px -12px rgba(21, 63, 52, 0.7);
+  }
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  color: $text-400;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: $green-50;
+    color: $green-700;
+  }
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid $border-strong;
+  border-radius: 10px;
+  background: $bg-card;
+  color: $text-700;
+  font-size: 13px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: $green-300;
+    color: $green-700;
+  }
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: $red-500;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 10px 20px -12px rgba(209, 88, 76, 0.7);
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #bd4a3f;
+  }
+}
+
+// ===== 页面切换动画 =====
+.page-enter-active,
+.page-leave-active {
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
